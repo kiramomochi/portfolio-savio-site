@@ -58,8 +58,8 @@ r.style.setProperty('--wdth', Math.min(125, Math.max(62, 62 + ((innerWidth - 40)
           <svg viewBox="1139 1286 1095 1051"><path pathLength="1" d="M2214.42 1480.5c-15.27,-260.93 -1231.63,-60.61 -1033.63,163.5 156.82,177.48 956.57,133.69 912.65,528.95 -23.92,215.3 -619.64,224.87 -542.91,-223.02 33.31,-194.45 523.17,-281.6 438.86,-414.32 -24.3,-38.25 -336.52,-312.14 -374.42,-205.23 -34.31,96.77 -63.58,623.52 -63.58,742.83 -1.21,-1.24 81.66,-299.99 88.69,-342.28 17.14,-103.12 29.85,-121.51 89.98,18.8 120.08,280.19 -41.74,291.83 49.95,131.03 35.42,-62.13 177.4,-24.04 45.92,-19.37 -99.65,3.53 235.9,-34.82 70.75,11.33l-18.8 9.62"/></svg>
         </div>
         <h1 class="name" id="t-intro">
-          <span class="name-line" data-fit>Savio</span>
-          <span class="name-line" data-fit>Cavalcante</span>
+          <span class="name-line" data-fit data-ed="first">Savio</span>
+          <span class="name-line" data-fit data-ed="last">Cavalcante</span>
         </h1>
         <svg class="title-cord" aria-hidden="true" focusable="false"><defs><linearGradient id="cord-arc-fade" gradientUnits="userSpaceOnUse" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-opacity="0"/><stop offset="1" stop-opacity="1"/></linearGradient></defs><path class="cord-arc" d=""/><path class="cord-glow" d=""/><path class="cord-base" d=""/><path class="cord-hot" d="" pathLength="1" stroke-dasharray="0 1"/></svg>
         <div class="title-sub">
@@ -137,8 +137,9 @@ r.style.setProperty('--wdth', Math.min(125, Math.max(62, 62 + ((innerWidth - 40)
   </section>
 
   <!-- a Interação está fora por enquanto: fica na página, escondida e fora da rolagem (sem a classe
-       scene, o v1.js nem a conta). Para voltar: devolva class="scene", tire o hidden e devolva a linha
-       dela em CH (v1.js) e o alvo do Arraste (goChapter, em cenas.js) -->
+       scene, o v1.js nem a conta). Quem liga e desliga cada capítulo é SITE.chapters (content.js),
+       pelo editor: "on": true devolve a classe scene, tira o hidden e renumera o índice -->
+
   <section class="scene-off" id="interacao" data-scene="play" aria-labelledby="t-play" hidden>
     <div class="stage">
       <div class="frame frame--play">
@@ -233,7 +234,7 @@ r.style.setProperty('--wdth', Math.min(125, Math.max(62, 62 + ((innerWidth - 40)
             <a class="c-doc" data-doc="cv" href="../assets/docs/savio-cavalcante-curriculo.pdf" download="Savio Cavalcante - Currículo.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v10.5M7.5 10.5L12 15l4.5-4.5M5.5 19.5h13"/></svg><span data-t="v1.doc.cv">Currículo</span><span class="c-doc-kind">PDF</span></a>
             <a class="c-doc" data-doc="portfolio" href="../assets/docs/savio-cavalcante-portfolio.pdf" download="Savio Cavalcante - Portfólio.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5v10.5M7.5 10.5L12 15l4.5-4.5M5.5 19.5h13"/></svg><span data-t="v1.doc.portfolio">Portfólio</span><span class="c-doc-kind">PDF</span></a>
           </p>
-          <p class="credits-name">Savio Cavalcante</p>
+          <p class="credits-name" data-ed="name">Savio Cavalcante</p>
           <p class="credits-roles" data-roles-line></p>
           <button class="credits-home" type="button" data-home-end data-t-attr="aria-label:ui.home">
             <span class="portal" aria-hidden="true"><span class="portal-a"></span><span class="portal-b"></span><span class="portal-core"></span></span>
@@ -253,6 +254,7 @@ r.style.setProperty('--wdth', Math.min(125, Math.max(62, 62 + ((innerWidth - 40)
 <div class="warp" data-warp aria-hidden="true"></div>
 
 <script defer src="../shared/content.js"></script>
+<script defer src="../shared/ajustes.js"></script>
 <script defer src="../shared/site.js"></script>
 <script defer src="cordas.js"></script>
 <script defer src="kinetic.js"></script>
